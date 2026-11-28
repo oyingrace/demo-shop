@@ -31,46 +31,30 @@ export function SearchBar({
 
   return (
     <div className="flex flex-wrap gap-3 items-end">
-      <div className="flex-1 min-w-[200px]">
-        <label
-          className="block text-xs font-medium mb-1"
-          style={{ color: "var(--fg-muted)" }}
-        >
-          Search
-        </label>
+      {/* Search input */}
+      <div className="flex-1 min-w-[220px]">
+        
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSearch()}
           placeholder="e.g. red hoodie"
-          className="w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2"
-          style={{
-            background: "var(--bg-card)",
-            borderColor: "var(--border)",
-            color: "var(--fg)",
-          }}
+          className="input-field"
         />
       </div>
 
-      <div className="min-w-[140px]">
-        <label
-          className="block text-xs font-medium mb-1"
-          style={{ color: "var(--fg-muted)" }}
-        >
+      {/* Category */}
+      <div className="min-w-[150px]">
+        <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wider">
           Category
         </label>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full rounded-lg border px-3 py-2 text-sm outline-none"
-          style={{
-            background: "var(--bg-card)",
-            borderColor: "var(--border)",
-            color: "var(--fg)",
-          }}
+          className="select-field"
         >
-          <option value="">All</option>
+          <option value="">All categories</option>
           <option value="hoodies">Hoodies</option>
           <option value="tees">Tees</option>
           <option value="caps">Caps</option>
@@ -78,40 +62,30 @@ export function SearchBar({
         </select>
       </div>
 
-      <div className="min-w-[120px]">
-        <label
-          className="block text-xs font-medium mb-1"
-          style={{ color: "var(--fg-muted)" }}
-        >
-          Max price
+      {/* Max price */}
+      <div className="min-w-[130px]">
+        <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wider">
+          Max Price
         </label>
         <input
           type="number"
           value={maxPrice}
           onChange={(e) => setMaxPrice(e.target.value)}
-          placeholder="e.g. 10"
+          placeholder="$ any"
           min="0"
           step="0.01"
-          className="w-full rounded-lg border px-3 py-2 text-sm outline-none"
-          style={{
-            background: "var(--bg-card)",
-            borderColor: "var(--border)",
-            color: "var(--fg)",
-          }}
+          className="input-field"
         />
       </div>
 
+      {/* Button */}
       <button
         onClick={handleSearch}
         disabled={isPending}
-        className="px-5 py-2 rounded-lg text-sm font-medium text-white transition-colors"
-        style={{
-          background: isPending ? "var(--fg-muted)" : "var(--accent)",
-        }}
+        className="btn-primary px-6 py-2.5"
       >
         {isPending ? "Searching…" : "Search"}
       </button>
     </div>
   );
 }
-

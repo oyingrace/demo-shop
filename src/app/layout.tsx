@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cora Demo Shop",
-  description: "A demo storefront powered by Cora virtual cards",
+  title: "Cora Demo Shop — Virtual Card Checkout",
+  description:
+    "A demo storefront powered by Cora virtual cards. Browse products and pay with AI-issued Visa cards.",
 };
 
 export default function RootLayout({
@@ -13,8 +14,19 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
 }
-

@@ -60,7 +60,7 @@ export function CheckoutForm({ product }: { product: Product }) {
       if (res.ok) {
         setState({
           status: "success",
-          message: "Payment successful! Your order is confirmed.",
+          message: "Payment successful!",
           orderId: data.orderId,
         });
       } else {
@@ -79,21 +79,15 @@ export function CheckoutForm({ product }: { product: Product }) {
 
   if (state.status === "success") {
     return (
-      <div
-        className="rounded-2xl border p-6 text-center"
-        style={{
-          borderColor: "var(--success)",
-          background: "var(--bg-card)",
-        }}
-      >
-        <p className="text-5xl mb-4">✅</p>
-        <h3 className="text-xl font-bold mb-2" style={{ color: "var(--success)" }}>
+      <div className="success-card text-center">
+        <div className="text-5xl mb-4">✅</div>
+        <h3 className="text-xl font-bold text-green-700 mb-2">
           Order Confirmed!
         </h3>
-        <p className="text-sm mb-1" style={{ color: "var(--fg-muted)" }}>
+        <p className="text-sm text-gray-600 mb-1">
           {product.name} — Size {size}
         </p>
-        <p className="text-xs font-mono" style={{ color: "var(--fg-muted)" }}>
+        <p className="text-xs text-gray-400 font-mono mt-2">
           Order #{state.orderId}
         </p>
       </div>
@@ -102,10 +96,10 @@ export function CheckoutForm({ product }: { product: Product }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      {/* Size selector */}
+      {/* Size Selector */}
       <div className="mb-6">
-        <label className="block text-xs font-medium mb-2" style={{ color: "var(--fg-muted)" }}>
-          Size
+        <label className="block text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider">
+          Select Size
         </label>
         <div className="flex gap-2 flex-wrap">
           {product.sizes.map((s) => (
@@ -113,12 +107,7 @@ export function CheckoutForm({ product }: { product: Product }) {
               key={s}
               type="button"
               onClick={() => setSize(s)}
-              className="px-4 py-2 rounded-lg text-sm font-medium border transition-all"
-              style={{
-                borderColor: size === s ? "var(--accent)" : "var(--border)",
-                background: size === s ? "var(--accent)" : "var(--bg-card)",
-                color: size === s ? "white" : "var(--fg)",
-              }}
+              className={`size-btn ${size === s ? "size-btn-active" : ""}`}
             >
               {s}
             </button>
@@ -126,20 +115,23 @@ export function CheckoutForm({ product }: { product: Product }) {
         </div>
       </div>
 
-      {/* Card Form */}
-      <div
-        className="rounded-2xl border p-5 mb-4"
-        style={{ borderColor: "var(--border)", background: "var(--bg-card)" }}
-      >
-        <div className="flex items-center gap-2 mb-4">
-          <span className="text-lg">💳</span>
-          <h3 className="font-semibold text-sm">Pay with Visa</h3>
+      {/* Visa Card Form */}
+      <div className="card-form mb-5">
+        <div className="flex items-center gap-2.5 mb-5">
+          <div className="w-10 h-7 bg-gradient-to-r from-blue-700 to-blue-500 rounded flex items-center justify-center">
+            <span className="text-white text-[10px] font-bold tracking-wider">
+              VISA
+            </span>
+          </div>
+          <h3 className="font-semibold text-sm text-gray-900">
+            Pay with Visa
+          </h3>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           <div>
-            <label className="block text-xs mb-1" style={{ color: "var(--fg-muted)" }}>
-              Cardholder Name
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">
+              Cardholder name
             </label>
             <input
               type="text"
@@ -147,70 +139,58 @@ export function CheckoutForm({ product }: { product: Product }) {
               value={cardName}
               onChange={(e) => setCardName(e.target.value)}
               placeholder="CORA AGENT"
-              className="w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2"
-              style={{
-                borderColor: "var(--border)",
-                background: "var(--bg)",
-                color: "var(--fg)",
-              }}
+              className="input-field"
             />
           </div>
           <div>
-            <label className="block text-xs mb-1" style={{ color: "var(--fg-muted)" }}>
-              Card Number
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">
+              Card number
             </label>
             <input
               type="text"
               required
               value={cardNumber}
-              onChange={(e) => setCardNumber(formatCardNumber(e.target.value))}
+              onChange={(e) =>
+                setCardNumber(formatCardNumber(e.target.value))
+              }
               placeholder="4111 1111 1111 1111"
               maxLength={19}
-              className="w-full rounded-lg border px-3 py-2 text-sm font-mono outline-none focus:ring-2"
-              style={{
-                borderColor: "var(--border)",
-                background: "var(--bg)",
-                color: "var(--fg)",
-              }}
+              className="input-field font-mono"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs mb-1" style={{ color: "var(--fg-muted)" }}>
-                Expiry (MM/YY)
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">
+                Expiry
               </label>
               <input
                 type="text"
                 required
                 value={cardExpiry}
-                onChange={(e) => setCardExpiry(formatExpiry(e.target.value))}
-                placeholder="12/26"
+                onChange={(e) =>
+                  setCardExpiry(formatExpiry(e.target.value))
+                }
+                placeholder="MM/YY"
                 maxLength={5}
-                className="w-full rounded-lg border px-3 py-2 text-sm font-mono outline-none focus:ring-2"
-                style={{
-                  borderColor: "var(--border)",
-                  background: "var(--bg)",
-                  color: "var(--fg)",
-                }}
+                className="input-field font-mono"
               />
             </div>
             <div>
-              <label className="block text-xs mb-1" style={{ color: "var(--fg-muted)" }}>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">
                 CVV
               </label>
               <input
                 type="text"
                 required
                 value={cardCvv}
-                onChange={(e) => setCardCvv(e.target.value.replace(/\D/g, "").slice(0, 4))}
-                placeholder="123"
+                onChange={(e) =>
+                  setCardCvv(
+                    e.target.value.replace(/\D/g, "").slice(0, 4)
+                  )
+                }
+                placeholder="•••"
                 maxLength={4}
-                className="w-full rounded-lg border px-3 py-2 text-sm font-mono outline-none focus:ring-2"
-                style={{
-                  borderColor: "var(--border)",
-                  background: "var(--bg)",
-                  color: "var(--fg)",
-                }}
+                className="input-field font-mono"
               />
             </div>
           </div>
@@ -219,31 +199,21 @@ export function CheckoutForm({ product }: { product: Product }) {
 
       {/* Error */}
       {state.status === "error" && (
-        <div
-          className="rounded-lg px-4 py-3 text-sm mb-4"
-          style={{ background: "#fef2f2", color: "#dc2626" }}
-        >
-          {state.message}
-        </div>
+        <div className="error-banner mb-4">{state.message}</div>
       )}
 
       {/* Submit */}
       <button
         type="submit"
         disabled={state.status === "processing"}
-        className="w-full py-3 rounded-xl text-white font-semibold text-sm transition-all"
-        style={{
-          background:
-            state.status === "processing"
-              ? "var(--fg-muted)"
-              : "var(--accent)",
-        }}
+        className="btn-primary w-full py-3.5 text-[15px]"
       >
         {state.status === "processing"
-          ? "Processing…"
+          ? "Processing payment…"
           : `Pay $${product.price.toFixed(2)}`}
       </button>
+
+      
     </form>
   );
 }
-
