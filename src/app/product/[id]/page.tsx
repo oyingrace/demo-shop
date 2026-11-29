@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "@/data/products";
@@ -47,16 +48,21 @@ export default async function ProductPage({
         <div className="mx-auto max-w-6xl px-6 py-14">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-14">
             {/* Image */}
-            <div className="product-image-bg rounded-2xl flex items-center justify-center text-9xl aspect-square border border-gray-100">
-              {product.image}
+            <div className="relative aspect-square rounded-2xl overflow-hidden border border-gray-100 bg-gray-50">
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+                priority
+              />
             </div>
 
             {/* Info + Checkout */}
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <span className="badge badge-category">
-                  {product.category}
-                </span>
+                <span className="badge badge-category">{product.category}</span>
                 <span className="badge badge-category">{product.color}</span>
               </div>
 

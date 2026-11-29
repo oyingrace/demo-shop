@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/products";
 
@@ -6,8 +7,14 @@ export function ProductCard({ product }: { product: Product }) {
     <Link href={`/product/${product.id}`} className="block">
       <div className="product-card h-full flex flex-col">
         {/* Product Image */}
-        <div className="product-image-bg flex items-center justify-center text-6xl aspect-[4/3]">
-          {product.image}
+        <div className="product-image-bg relative aspect-[4/3] overflow-hidden">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover"
+          />
         </div>
 
         {/* Info */}
@@ -19,9 +26,9 @@ export function ProductCard({ product }: { product: Product }) {
           <h3 className="font-semibold text-sm text-gray-900 leading-snug mb-1">
             {product.name}
           </h3>
-          <p className="text-xs text-gray-500 mb-4 line-clamp-2 flex-1">
+          {/* <p className="text-xs text-gray-500 mb-4 line-clamp-2 flex-1">
             {product.description}
-          </p>
+          </p> */}
           <div className="flex items-center justify-between">
             <span className="text-lg font-extrabold text-gray-900">
               ${product.price.toFixed(2)}

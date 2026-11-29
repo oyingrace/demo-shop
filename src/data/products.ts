@@ -5,7 +5,7 @@ export interface Product {
   price: number;
   category: "hoodies" | "tees" | "caps" | "bags";
   color: string;
-  image: string;
+  image: string; // path under /assets/
   sizes: string[];
   inStock: boolean;
 }
@@ -19,7 +19,7 @@ export const products: Product[] = [
     price: 8.99,
     category: "hoodies",
     color: "red",
-    image: "🔴",
+    image: "/assets/red-hoodie.png",
     sizes: ["S", "M", "L", "XL"],
     inStock: true,
   },
@@ -31,7 +31,7 @@ export const products: Product[] = [
     price: 12.5,
     category: "hoodies",
     color: "navy",
-    image: "🔵",
+    image: "/assets/navy-hoodie.png",
     sizes: ["S", "M", "L", "XL", "XXL"],
     inStock: true,
   },
@@ -43,7 +43,7 @@ export const products: Product[] = [
     price: 14.99,
     category: "hoodies",
     color: "black",
-    image: "⚫",
+    image: "/assets/black-hoodie.png",
     sizes: ["M", "L", "XL", "XXL"],
     inStock: true,
   },
@@ -55,7 +55,7 @@ export const products: Product[] = [
     price: 5.99,
     category: "tees",
     color: "white",
-    image: "⚪",
+    image: "/assets/white-tee.png",
     sizes: ["XS", "S", "M", "L", "XL"],
     inStock: true,
   },
@@ -67,7 +67,7 @@ export const products: Product[] = [
     price: 7.5,
     category: "tees",
     color: "green",
-    image: "🟢",
+    image: "/assets/forest-green-tee.png",
     sizes: ["S", "M", "L", "XL"],
     inStock: true,
   },
@@ -79,7 +79,7 @@ export const products: Product[] = [
     price: 4.99,
     category: "caps",
     color: "red",
-    image: "🧢",
+    image: "/assets/red-cap.png",
     sizes: ["One Size"],
     inStock: true,
   },
@@ -91,7 +91,7 @@ export const products: Product[] = [
     price: 6.99,
     category: "bags",
     color: "black",
-    image: "🖤",
+    image: "/assets/black-tote.png",
     sizes: ["One Size"],
     inStock: true,
   },
@@ -103,13 +103,17 @@ export const products: Product[] = [
     price: 9.99,
     category: "hoodies",
     color: "burgundy",
-    image: "🟤",
+    image: "/assets/burgundy-hoodie.png",
     sizes: ["S", "M", "L", "XL"],
     inStock: true,
   },
 ];
 
-export function searchProducts(query?: string, maxPrice?: number, category?: string): Product[] {
+export function searchProducts(
+  query?: string,
+  maxPrice?: number,
+  category?: string
+): Product[] {
   let results = products.filter((p) => p.inStock);
 
   if (category) {
@@ -117,11 +121,9 @@ export function searchProducts(query?: string, maxPrice?: number, category?: str
       (p) => p.category.toLowerCase() === category.toLowerCase()
     );
   }
-
   if (maxPrice !== undefined && maxPrice > 0) {
     results = results.filter((p) => p.price <= maxPrice);
   }
-
   if (query) {
     const q = query.toLowerCase();
     results = results.filter(
@@ -139,4 +141,3 @@ export function searchProducts(query?: string, maxPrice?: number, category?: str
 export function getProduct(id: string): Product | undefined {
   return products.find((p) => p.id === id);
 }
-
