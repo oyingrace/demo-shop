@@ -36,29 +36,7 @@ export default async function HomePage({
   return (
     <div className="min-h-screen flex flex-col">
       {/* ── Header ─────────────────────────────────────────────── */}
-      <header className="store-header sticky top-0 z-50">
-        <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-              <rect width="28" height="28" rx="7" fill="#111827" />
-              <text
-                x="14"
-                y="19"
-                textAnchor="middle"
-                fill="white"
-                fontSize="14"
-                fontWeight="bold"
-                fontFamily="Inter, sans-serif"
-              >
-                C
-              </text>
-            </svg>
-            <span className="font-bold text-lg tracking-tight text-gray-900">
-              Shop
-            </span>
-          </Link>
-        </div>
-      </header>
+      
 
       {/* ── Hero ───────────────────────────────────────────────── */}
       <section className="border-b border-gray-100 bg-gradient-to-b from-gray-50 to-white">

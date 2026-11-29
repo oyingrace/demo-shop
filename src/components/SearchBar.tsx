@@ -30,7 +30,7 @@ export function SearchBar({
   }
 
   return (
-    <div className="flex flex-wrap gap-3 items-end">
+    <div className="flex flex-wrap gap-3 items-center">
       {/* Search input */}
       <div className="flex-1 min-w-[220px]">
         
@@ -40,7 +40,7 @@ export function SearchBar({
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSearch()}
           placeholder="e.g. red hoodie"
-          className="input-field"
+          className="input-field h-[44px]"
         />
       </div>
 
@@ -52,7 +52,7 @@ export function SearchBar({
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="select-field"
+          className="select-field h-[44px]"
         >
           <option value="">All categories</option>
           <option value="hoodies">Hoodies</option>
@@ -74,7 +74,7 @@ export function SearchBar({
           placeholder="$ any"
           min="0"
           step="0.01"
-          className="input-field"
+          className="input-field h-[44px]"
         />
       </div>
 
@@ -82,7 +82,7 @@ export function SearchBar({
       <button
         onClick={handleSearch}
         disabled={isPending}
-        className="btn-primary px-6 py-2.5"
+        className="btn-primary h-[44px] px-6 inline-flex items-center justify-center"
       >
         {isPending ? "Searching…" : "Search"}
       </button>

@@ -4,16 +4,16 @@ import type { Product } from "@/data/products";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Link href={`/product/${product.id}`} className="block">
+    <Link href={`/product/${product.id}`} className="block h-full">
       <div className="product-card h-full flex flex-col">
         {/* Product Image */}
-        <div className="product-image-bg relative aspect-[4/3] overflow-hidden">
+        <div className="product-image-bg relative aspect-square overflow-hidden">
           <Image
             src={product.image}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover"
+            className="object-contain"
           />
         </div>
 
